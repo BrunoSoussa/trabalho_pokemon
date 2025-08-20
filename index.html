@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciador de Tarefas e Evolução Pokémon</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Pokémon Tarefas & Evolução</h1>
+      <p>Cadastre usuários, atribua tarefas e veja o Pokémon evoluir a cada 100 pontos.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Novo Usuário</h2>
+        <form id="form-usuario" autocomplete="off">
+          <div class="grid grid-3">
+            <div class="form-control">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" placeholder="Ex: Ana" required />
+            </div>
+            <div class="form-control">
+              <label for="starter">Pokémon Inicial</label>
+              <select id="starter" name="starter" required>
+                <option value="bulbasaur">Bulbasaur</option>
+                <option value="charmander">Charmander</option>
+                <option value="squirtle">Squirtle</option>
+              </select>
+            </div>
+            <div class="form-control align-end">
+              <button type="submit" class="btn primary">Adicionar Usuário</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="table-header">
+          <h2>Usuários</h2>
+          <button id="btn-export" class="btn">Exportar JSON</button>
+          <label class="btn file-btn">
+            Importar JSON
+            <input id="input-import" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+        <div class="table-wrapper">
+          <table id="tabela-usuarios">
+            <thead>
+              <tr>
+                <th>Usuário</th>
+                <th>Pokémon</th>
+                <th>Estágio</th>
+                <th>Pontos</th>
+                <th>Progresso</th>
+                <th>Tarefas</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="usuarios-body">
+              <!-- Linhas renderizadas via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal: Nova Tarefa -->
+    <dialog id="modal-tarefa">
+      <form id="form-tarefa" method="dialog">
+        <h3>Adicionar Tarefa</h3>
+        <div class="grid grid-2">
+          <div class="form-control">
+            <label for="descricao">Descrição</label>
+            <input id="descricao" name="descricao" type="text" placeholder="Ex: Ler capítulo 1" required />
+          </div>
+          <div class="form-control">
+            <label for="pontos">Pontos</label>
+            <input id="pontos" name="pontos" type="number" min="1" step="1" value="10" required />
+          </div>
+        </div>
+        <menu class="modal-actions">
+          <button type="reset" class="btn" id="btn-cancelar">Cancelar</button>
+          <button type="submit" class="btn primary">Adicionar</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <!-- Modal: Ver Tarefas -->
+    <dialog id="modal-lista-tarefas">
+      <div class="modal-header">
+        <h3>Tarefas de <span id="tarefas-usuario-nome"></span></h3>
+        <button id="btn-fechar-lista" class="btn">Fechar</button>
+      </div>
+      <ul id="lista-tarefas" class="tarefas-lista">
+        <!-- Preenchido via JS -->
+      </ul>
+    </dialog>
+
+   
+
+    <script src="app.js"></script>
+  </body>
+</html>
